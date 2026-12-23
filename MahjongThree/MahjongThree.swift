@@ -135,7 +135,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate {
   }
 
   // The page stays on the game's own address: any other address opens nothing.
-  func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+  func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping @MainActor @Sendable (WKNavigationActionPolicy) -> Void) {
     decisionHandler(action.request.url?.scheme == "mahjongthree" ? .allow : .cancel)
   }
 
