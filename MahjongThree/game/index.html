@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- "boot": nothing fades or slides until the first stage is drawn (design-v1_2.md, section 6); app.js takes it off. -->
+<html lang="en" class="boot">
+<head>
+  <meta charset="utf-8">
+  <!-- The lock (design-v2_13.md, section 2): only the game's own files may run, style or load here,
+       with the one inline script below named by its hash and the pictures the game draws itself
+       (blob:); no plugin, no other base address, and no other site. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bKVr39rwEN1+UUg6JgtmGwQmn+LVRbq9OHE7AuJeDFg='; img-src 'self' blob:; object-src 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mahjong Three</title>
+  <meta name="theme-color" content="#E6ECF2">
+  <script>
+    // The game starts in the light look on every phone (design-v2_9.md,
+    // section 7). The look the player chose with the switch in the menu is set
+    // before the page is drawn, so the wrong look never flashes; with the dark
+    // look the browser's bar takes the dark table colour too.
+    // Nothing happens when no look is saved or the storage is missing or broken.
+    (function () {
+      try {
+        var saved = JSON.parse(window.localStorage.getItem("mahjong-three:v1"));
+        var look = saved && saved.look;
+        if (look !== "light" && look !== "dark") return;
+        document.documentElement.setAttribute("data-look", look);
+        if (look === "dark") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#161E26");
+      } catch (e) {
+        // no storage, or something broken in it: the game starts in the light look
+      }
+    })();
+  </script>
+  <link rel="icon" href="icons/icon-192.png">
+  <!-- The home screen (design-v1_4.md, section 8): the manifest gives Android the icon and the name
+       "Mahjong Three" under it; an iPhone takes them from the "apple-" lines below. Chrome writes a
+       warning in the console when "mobile-web-app-capable" is missing beside them. -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mahjong Three">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <!-- Every word on the screen comes from texts.js: app.js fills in each data-text and data-label. -->
+  <main class="game" id="game">
+    <header class="hdr">
+      <h1 class="stage" id="stageTitle"></h1>
+      <p class="best" id="best" hidden></p>
+      <button class="menu-btn" id="menuBtn" type="button" data-label="menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7H20M4 12H20M4 17H20"/></svg></button>
+      <div class="line" aria-hidden="true"><i id="lineFill"></i></div>
+      <div class="menu" id="menu" role="dialog" data-label="menu" hidden>
+        <button class="mrow" id="mRestart" type="button" data-text="restart"></button>
+        <button class="mrow" id="mStartOver" type="button" data-text="startOver"></button>
+        <button class="mrow" id="mHowto" type="button" aria-expanded="false" aria-controls="howtoLines" data-text="howToPlay"></button>
+        <ol class="lines" id="howtoLines" hidden></ol>
+        <button class="mrow" id="mHome" type="button" aria-expanded="false" aria-controls="homeLines" data-text="homeScreen"></button>
+        <ul class="lines" id="homeLines" hidden></ul>
+        <button class="mrow" id="swSound" type="button" role="switch" aria-checked="true"><span data-text="sound"></span><span class="sw" aria-hidden="true"></span></button>
+        <button class="mrow" id="swVibration" type="button" role="switch" aria-checked="true"><span><span data-text="vibration"></span> <small data-text="vibrationNote"></small></span><span class="sw" aria-hidden="true"></span></button>
+        <button class="mrow" id="swDark" type="button" role="switch" aria-checked="false"><span data-text="darkLook"></span><span class="sw" aria-hidden="true"></span></button>
+        <p class="ver" id="version"></p>
+      </div>
+    </header>
+    <div class="board" id="board">
+      <div class="panels">
+        <section class="end howto" id="howtoPanel" role="dialog" aria-live="polite" aria-labelledby="howtoTitle" hidden>
+          <h2 class="ptitle" id="howtoTitle" data-text="howToPlay"></h2>
+          <ol class="lines" id="howtoPanelLines"></ol>
+          <div class="pbtns"><button class="pbtn main" id="pPlay" type="button" data-text="play"></button></div>
+        </section>
+        <section class="end" id="wonPanel" role="dialog" aria-live="polite" aria-labelledby="wonTitle" hidden>
+          <h2 class="ribbon" id="wonTitle" data-text="cleared"></h2>
+          <div class="stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.6 14.8 8.4 21.1 9.2 16.5 13.6 17.7 19.9 12 16.9 6.3 19.9 7.5 13.6 2.9 9.2 9.2 8.4Z"/></svg>
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.6 14.8 8.4 21.1 9.2 16.5 13.6 17.7 19.9 12 16.9 6.3 19.9 7.5 13.6 2.9 9.2 9.2 8.4Z"/></svg>
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.6 14.8 8.4 21.1 9.2 16.5 13.6 17.7 19.9 12 16.9 6.3 19.9 7.5 13.6 2.9 9.2 9.2 8.4Z"/></svg>
+          </div>
+          <p data-text="clearedText"></p>
+          <div class="pbtns"><button class="pbtn main" id="pNext" type="button" data-text="nextStage"></button></div>
+        </section>
+        <section class="end room" id="roomPanel" role="dialog" aria-live="polite" aria-labelledby="roomLine" hidden>
+          <p id="roomLine"></p>
+        </section>
+        <section class="end" id="askPanel" role="dialog" aria-live="polite" aria-labelledby="askTitle" hidden>
+          <h2 class="ptitle" id="askTitle" data-text="startOverAsk"></h2>
+          <p data-text="startOverText"></p>
+          <div class="pbtns">
+            <button class="pbtn main" id="pCancel" type="button" data-text="cancel"></button>
+            <button class="pbtn" id="pStartOver" type="button" data-text="startOver"></button>
+          </div>
+        </section>
+        <section class="end" id="lostPanel" role="dialog" aria-live="polite" aria-labelledby="lostTitle" hidden>
+          <h2 class="ptitle" id="lostTitle" data-text="trayFull"></h2>
+          <p data-text="trayFullText"></p>
+          <div class="pbtns">
+            <button class="pbtn main" id="pUndo" type="button" data-text="undo"></button>
+            <button class="pbtn main" id="pAside" type="button" data-text="setAside"></button>
+            <button class="pbtn" id="pRetry" type="button" data-text="tryAgain"></button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="aside-guide" id="asideGuide" aria-hidden="true"></div>
+    <div class="tray" id="tray" aria-hidden="true">
+      <span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span>
+    </div>
+    <div class="helpers">
+      <button class="helper" id="hUndo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4.5 4.5 9 9 13.5M5 9H14.5C17.8 9 20.5 11.7 20.5 15S17.8 21 14.5 21H9"/></svg><span data-text="undo"></span><b class="badge">1</b></button>
+      <button class="helper" id="hAside" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14.5V19C4 19.6 4.4 20 5 20H19C19.6 20 20 19.6 20 19V14.5M12 15V4.5M7.5 9 12 4.5 16.5 9"/></svg><span data-text="setAside"></span><b class="badge">1</b></button>
+      <button class="helper" id="hShuffle" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 7H7C8.6 7 10 7.8 10.9 9.1L14.1 14.9C15 16.2 16.4 17 18 17H20.5M3.5 17H7C8.6 17 10 16.2 10.9 14.9L14.1 9.1C15 7.8 16.4 7 18 7H20.5M18 4.5 20.5 7 18 9.5M18 14.5 20.5 17 18 19.5"/></svg><span data-text="shuffle"></span><b class="badge">1</b></button>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <div class="ring" id="ring" aria-hidden="true" hidden></div>
+    <div class="fx" id="fx" aria-hidden="true"></div>
+    <div class="scrim" id="scrim"></div>
+  </main>
+
+  <svg class="paper-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs><filter id="paper" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB"><feDropShadow dx="0.5" dy="1.1" stdDeviation="0.6" flood-color="#0B1118" flood-opacity="0.33"/></filter></defs>
+  </svg>
+</body>
+</html>

@@ -1,0 +1,125 @@
+# Builds Mahjong Three for iPhone on GitHub's own Mac (design v2.14, section 10.5). It lands as
+# .github/workflows/build.yml in the project's own repository (_tools/make-ios.mjs).
+# "try":  at each push to main, and when somebody presses "Run workflow". The app is built, opened on an iPhone
+#         that exists only on that Mac, and played there by a small test program that takes pictures. It needs no
+#         Apple account and no secret. What it saw goes to this repository's branch "pictures": the pictures
+#         and the two logs, of the last run alone.
+# "send": only with "Run workflow" and its box ticked. The app is signed and sent to App Store Connect. It needs
+#         the Apple Developer account and the four secrets the owner puts into the repository's settings:
+#         APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY (the text of the .p8 file).
+#         Nothing reaches a player by it: App Store Connect only takes the build in.
+name: Mahjong Three for iPhone
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      send:
+        description: Send this build to App Store Connect
+        type: boolean
+        default: false
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  try:
+    runs-on: macos-26
+    timeout-minutes: 45
+    permissions:
+      contents: write # for the branch "pictures" alone
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the app, and the program that plays it
+        run: |
+          xcodebuild -version
+          xcodebuild build-for-testing -project MahjongThree.xcodeproj -scheme MahjongThree -configuration Release \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build > build.log 2>&1 || true
+          grep -E 'warning:|error:|BUILD' build.log || true
+          grep -q 'TEST BUILD SUCCEEDED' build.log
+      - name: Open it and look
+        run: |
+          mkdir -p pictures
+          APP=build/Build/Products/Release-iphonesimulator/MahjongThree.app
+          test -f "$APP/game/index.html"
+          ID=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries | sort_by(.key)[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | ((map(select(.name == "iPhone 17")) | last) // last) | .udid')
+          echo "PHONE=$ID" >> "$GITHUB_ENV"
+          xcrun simctl list devices available | grep "$ID"
+          xcrun simctl boot "$ID"
+          xcrun simctl bootstatus "$ID" -b
+          xcrun simctl status_bar "$ID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          xcrun simctl install "$ID" "$APP"
+          for look in light dark; do
+            xcrun simctl ui "$ID" appearance $look
+            xcrun simctl launch --terminate-running-process "$ID" com.scrollendgames.mahjongthree
+            sleep 12
+            xcrun simctl io "$ID" screenshot "pictures/0-phone-in-$look-mode.png"
+          done
+          xcrun simctl spawn "$ID" launchctl list | grep com.scrollendgames.mahjongthree
+          xcrun simctl ui "$ID" appearance light
+          xcrun simctl uninstall "$ID" com.scrollendgames.mahjongthree
+      - name: Play a stage on it
+        run: |
+          xcodebuild test-without-building -project MahjongThree.xcodeproj -scheme MahjongThree -configuration Release \
+            -destination "id=$PHONE" -derivedDataPath build -resultBundlePath build/play.xcresult > play.log 2>&1 || true
+          grep -E 'Test Case|error:|TEST EXECUTE' play.log || true
+          grep -q 'TEST EXECUTE SUCCEEDED' play.log
+      - name: Keep what was seen on the branch "pictures"
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p pictures
+          if [ -d build/play.xcresult ]; then
+            xcrun xcresulttool export attachments --path build/play.xcresult --output-path build/played
+            jq -r '.[].attachments[] | [.exportedFileName, .suggestedHumanReadableName] | @tsv' build/played/manifest.json |
+              while IFS=$'\t' read -r file name; do
+                name=$(sed -E 's/_[0-9]+_[0-9A-Fa-f-]{36}//' <<< "$name")
+                case "$name" in *.png|*.txt) cp "build/played/$file" "pictures/$name" ;; esac
+              done
+          fi
+          cp build.log play.log pictures/ || true
+          cd pictures
+          git init -q -b pictures
+          git add -A
+          git -c user.name="Scroll End Games" -c user.email="noreply@scroll-end-games.github.io" \
+            commit -q --allow-empty -m "Seen in run $GITHUB_RUN_NUMBER, of $GITHUB_SHA"
+          git push -q --force "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" pictures
+  send:
+    if: github.event_name == 'workflow_dispatch' && inputs.send
+    needs: try
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Sign it and send it
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          KEY: ${{ secrets.ASC_KEY }}
+        run: |
+          for name in TEAM KEY_ID ISSUER KEY; do test -n "${!name}" || { echo "The secret for $name is missing"; exit 1; }; done
+          FILE="$RUNNER_TEMP/AuthKey.p8"
+          trap 'rm -f "$FILE"' EXIT
+          (umask 077; printf '%s\n' "$KEY" > "$FILE")
+          SIGN=(-allowProvisioningUpdates -authenticationKeyPath "$FILE" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
+          BUILD=$(sed -n 's/.*CURRENT_PROJECT_VERSION = \([0-9]*\);.*/\1/p' MahjongThree.xcodeproj/project.pbxproj | head -1)
+          xcodebuild archive -project MahjongThree.xcodeproj -scheme MahjongThree -destination 'generic/platform=iOS' \
+            -archivePath build/MahjongThree.xcarchive DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="$BUILD.$GITHUB_RUN_NUMBER" "${SIGN[@]}"
+          cat > export.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath build/MahjongThree.xcarchive -exportPath build/out -exportOptionsPlist export.plist "${SIGN[@]}"
