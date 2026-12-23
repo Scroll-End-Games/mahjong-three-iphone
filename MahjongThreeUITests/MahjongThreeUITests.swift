@@ -40,6 +40,7 @@ final class MahjongThreeUITests: XCTestCase {
     try press(Words.play, in: app)
     pause(2)
     photograph("2-stage-1")
+    try nothingLiesUnderTheEdges(of: app)
 
     try playToTheEnd(in: app)
     pause(2)
@@ -155,6 +156,20 @@ final class MahjongThreeUITests: XCTestCase {
       rest.append(contentsOf: one.children)
     }
     return found
+  }
+
+  // Nothing to tap lies behind the clock or the home bar. A phone with a home bar is more than twice as high as
+  // wide; its clock takes 44 points or more and its home bar 34, an older phone's clock 20.
+  @MainActor
+  private func nothingLiesUnderTheEdges(of app: XCUIApplication) throws {
+    let screen = app.frame
+    let homeBar = screen.height > 2 * screen.width
+    let highest: CGFloat = homeBar ? 44 : 20
+    let lowest = screen.height - (homeBar ? 34 : 0)
+    for button in try buttons(in: app) where button.frame.width > 0 {
+      XCTAssertGreaterThanOrEqual(button.frame.minY, highest, "\"\(button.name)\" lies behind the clock")
+      XCTAssertLessThanOrEqual(button.frame.maxY, lowest + 0.5, "\"\(button.name)\" lies behind the home bar")
+    }
   }
 
   @MainActor
