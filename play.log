@@ -1,0 +1,404 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project MahjongThree.xcodeproj -scheme MahjongThree -configuration Release -destination id=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -derivedDataPath build -resultBundlePath build/play.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/mahjong-three-iphone/mahjong-three-iphone/build/play.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+2026-12-24 07:42:56.369225+0000 MahjongThreeUITests-Runner[17561:53460] [Default] Running tests...
+objc[17561]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b974310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a48c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-24 07:43:07.604.
+Test Suite 'MahjongThreeUITests.xctest' started at 2026-12-24 07:43:07.605.
+Test Suite 'MahjongThreeUITests' started at 2026-12-24 07:43:07.606.
+Test Case '-[MahjongThreeUITests.MahjongThreeUITests testAStageIsPlayedAndTheGameIsKept]' started.
+    t =     0.00s Start Test at 2026-12-24 07:43:07.607
+    t =     1.04s Set Up
+    t =     1.05s Open com.scrollendgames.mahjongthree
+    t =     1.05s     Launch com.scrollendgames.mahjongthree
+2026-12-24 07:43:09.856 xcodebuild[16126:49935] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 07:43:09.856 xcodebuild[16126:49935] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     5.32s         Setting up automation session
+    t =     7.72s         Wait for com.scrollendgames.mahjongthree to idle
+    t =    10.28s Waiting 90.0s for Any (First Match) to exist
+    t =    11.35s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    11.35s         Checking existence of `Any (First Match)`
+    t =    12.36s         Capturing element debug description
+    t =    13.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    13.30s         Checking existence of `Any (First Match)`
+    t =    13.39s         Capturing element debug description
+    t =    14.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    14.30s         Checking existence of `Any (First Match)`
+    t =    14.36s         Capturing element debug description
+    t =    15.34s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    15.34s         Checking existence of `Any (First Match)`
+    t =    17.42s         Capturing element debug description
+    t =    18.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.28s         Checking existence of `Any (First Match)`
+    t =    20.76s Added attachment named '1-how-to-play'
+    t =    20.77s Find the WebView (First Match)
+    t =    20.99s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (201.0, 452.5)
+    t =    20.99s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    20.99s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    21.06s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    21.42s     Synthesize event
+    t =    21.45s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    21.52s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    21.68s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    22.22s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    25.60s Added attachment named '2-stage-1'
+    t =    25.61s Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    26.19s Find the WebView (First Match)
+    t =    26.35s Find the WebView (First Match)
+    t =    26.58s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (309.0, 429.0)
+    t =    26.58s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    26.60s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    26.72s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    26.87s     Synthesize event
+    t =    26.88s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    26.94s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    27.02s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    27.64s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    28.76s Find the WebView (First Match)
+    t =    28.93s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (309.0, 321.0)
+    t =    28.93s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    28.94s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    29.05s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    29.12s     Synthesize event
+    t =    29.14s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    29.19s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    29.24s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    29.62s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    30.60s Find the WebView (First Match)
+    t =    30.73s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (336.0, 462.5)
+    t =    30.73s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    30.73s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    30.84s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    30.90s     Synthesize event
+    t =    30.91s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    30.95s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    31.25s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    31.67s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    32.56s Find the WebView (First Match)
+    t =    33.22s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (93.0, 429.0)
+    t =    33.22s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    33.23s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    33.32s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    33.41s     Synthesize event
+    t =    33.41s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    33.46s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    33.61s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    33.99s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    34.82s Find the WebView (First Match)
+    t =    34.95s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (93.0, 368.5)
+    t =    34.95s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    34.95s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    35.01s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    35.14s     Synthesize event
+    t =    35.15s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    35.19s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    35.30s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    35.66s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    36.48s Find the WebView (First Match)
+    t =    36.61s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (93.0, 375.0)
+    t =    36.61s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    36.61s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    36.65s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    36.73s     Synthesize event
+    t =    36.73s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    36.77s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    36.83s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    37.48s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    38.52s Find the WebView (First Match)
+    t =    39.02s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (120.0, 462.5)
+    t =    39.02s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    39.03s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    39.06s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    39.13s     Synthesize event
+    t =    39.13s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    39.17s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    39.23s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    39.58s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    40.43s Find the WebView (First Match)
+    t =    40.65s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (120.0, 408.5)
+    t =    40.65s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    40.66s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    40.73s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    40.79s     Synthesize event
+    t =    40.80s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    40.84s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    40.92s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    41.26s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    42.27s Find the WebView (First Match)
+    t =    42.34s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (66.0, 408.5)
+    t =    42.35s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    42.35s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    42.40s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    42.47s     Synthesize event
+    t =    42.47s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    42.51s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    42.55s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    42.91s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    43.77s Find the WebView (First Match)
+    t =    44.22s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (93.0, 321.0)
+    t =    44.22s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    44.23s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    44.28s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    44.34s     Synthesize event
+    t =    44.35s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    44.38s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    44.43s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    44.77s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    45.63s Find the WebView (First Match)
+    t =    45.97s Added attachment named '3-in-play'
+    t =    45.97s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (336.0, 300.5)
+    t =    45.97s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    45.98s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    46.04s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    46.09s     Synthesize event
+    t =    46.10s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    46.16s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    46.22s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    46.57s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    47.40s Find the WebView (First Match)
+    t =    47.49s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (282.0, 300.5)
+    t =    47.49s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    47.49s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    47.53s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    47.60s     Synthesize event
+    t =    47.61s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    47.67s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    47.72s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    48.09s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    48.92s Find the WebView (First Match)
+    t =    49.04s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (120.0, 300.5)
+    t =    49.04s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    49.05s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    49.08s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    49.12s     Synthesize event
+    t =    49.15s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    49.18s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    49.24s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    49.58s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    50.41s Find the WebView (First Match)
+    t =    50.60s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (309.0, 368.5)
+    t =    50.61s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    50.62s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    50.75s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    50.80s     Synthesize event
+    t =    50.80s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    50.83s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    50.89s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    51.22s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    52.04s Find the WebView (First Match)
+    t =    52.24s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (309.0, 375.0)
+    t =    52.24s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    52.25s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    52.29s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    52.35s     Synthesize event
+    t =    52.36s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    52.38s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    52.44s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    52.94s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    53.97s Find the WebView (First Match)
+    t =    54.15s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (282.0, 462.5)
+    t =    54.15s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    54.16s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    54.21s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    54.24s     Synthesize event
+    t =    54.25s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    54.28s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    54.32s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    54.64s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    55.45s Find the WebView (First Match)
+    t =    55.53s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (336.0, 408.5)
+    t =    55.53s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    55.54s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    55.57s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    55.60s     Synthesize event
+    t =    55.60s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    55.62s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    55.65s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    55.97s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    56.79s Find the WebView (First Match)
+    t =    56.87s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (66.0, 354.5)
+    t =    56.87s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    56.88s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    56.94s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    56.99s     Synthesize event
+    t =    57.00s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    57.03s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    57.09s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    57.43s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    58.25s Find the WebView (First Match)
+    t =    58.37s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (282.0, 408.5)
+    t =    58.37s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    58.38s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    58.48s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    58.61s     Synthesize event
+    t =    58.62s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    58.65s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    58.71s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    59.03s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    59.85s Find the WebView (First Match)
+    t =    60.05s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (66.0, 462.5)
+    t =    60.05s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    60.05s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    60.13s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    60.16s     Synthesize event
+    t =    60.17s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    60.20s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    60.26s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    60.57s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    61.40s Find the WebView (First Match)
+    t =    61.48s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (120.0, 354.5)
+    t =    61.48s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    61.49s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    61.52s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    61.57s     Synthesize event
+    t =    61.57s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    61.62s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    61.67s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    62.24s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    63.44s Find the WebView (First Match)
+    t =    63.65s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (336.0, 354.5)
+    t =    63.65s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    63.66s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    63.73s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    63.77s     Synthesize event
+    t =    63.77s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    63.80s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    63.87s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    64.26s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    65.13s Find the WebView (First Match)
+    t =    65.20s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (282.0, 354.5)
+    t =    65.20s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    65.20s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    65.22s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    65.26s     Synthesize event
+    t =    65.27s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    65.29s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    65.32s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    65.64s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    66.47s Find the WebView (First Match)
+    t =    66.53s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (66.0, 300.5)
+    t =    66.53s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    66.54s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    66.58s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    66.63s     Synthesize event
+    t =    66.63s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    66.66s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    66.71s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    67.04s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    67.87s Find the WebView (First Match)
+    t =    70.86s Added attachment named '4-stage-cleared'
+    t =    70.86s Find the WebView (First Match)
+    t =    70.92s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (201.0, 455.5)
+    t =    70.92s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    70.92s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    70.95s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    71.00s     Synthesize event
+    t =    71.00s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    71.02s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    71.05s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    71.36s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    71.38s Waiting 90.0s for Any (First Match) to exist
+    t =    72.43s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    72.43s         Checking existence of `Any (First Match)`
+    t =    74.54s Find the WebView (First Match)
+    t =    74.69s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (201.0, 422.5)
+    t =    74.70s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    74.70s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    74.75s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    74.79s     Synthesize event
+    t =    74.80s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    74.83s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    74.87s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    75.26s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    76.40s Find the WebView (First Match)
+    t =    76.53s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (147.0, 368.5)
+    t =    76.53s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    76.54s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    76.57s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    76.63s     Synthesize event
+    t =    76.64s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    76.67s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    76.72s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    77.04s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    78.08s Find the WebView (First Match)
+    t =    78.18s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (372.0, 84.0)
+    t =    78.18s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    78.19s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    78.23s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    78.27s     Synthesize event
+    t =    78.28s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    78.30s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    78.35s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    78.68s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    79.89s Added attachment named '5-menu'
+    t =    79.89s Find the WebView (First Match)
+    t =    80.01s Find the WebView (First Match)
+    t =    80.10s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (264.0, 372.0)
+    t =    80.10s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    80.10s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    80.16s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    80.19s     Synthesize event
+    t =    80.19s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    80.22s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    80.25s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    80.56s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    81.75s Added attachment named '6-privacy'
+    t =    81.76s Find the WebView (First Match)
+    t =    81.86s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (264.0, 314.0)
+    t =    81.86s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    81.86s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    81.89s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    81.92s     Synthesize event
+    t =    81.92s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    81.95s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    82.00s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    82.33s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    83.34s Find the WebView (First Match)
+    t =    83.45s Tap Target Application 'com.scrollendgames.mahjongthree'[0.00, 0.00] -> (372.0, 84.0)
+    t =    83.45s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    83.45s     Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    83.49s     Check for interrupting elements affecting "Mahjong Three" Application
+    t =    83.52s     Synthesize event
+    t =    83.52s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    83.56s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    83.61s         Find the Target Application 'com.scrollendgames.mahjongthree'
+    t =    83.95s     Wait for com.scrollendgames.mahjongthree to idle
+    t =    86.16s Added attachment named '7-dark-look'
+    t =    86.16s Find the WebView (First Match)
+    t =    86.26s Terminate com.scrollendgames.mahjongthree:18058
+    t =    87.26s Open com.scrollendgames.mahjongthree
+    t =    87.27s     Launch com.scrollendgames.mahjongthree
+2026-12-24 07:44:35.605 xcodebuild[16126:49935] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 07:44:35.606 xcodebuild[16126:49935] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    89.44s         Setting up automation session
+    t =    92.56s         Wait for com.scrollendgames.mahjongthree to idle
+    t =    94.75s Waiting 90.0s for Any (First Match) to exist
+    t =    95.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    95.77s         Checking existence of `Any (First Match)`
+    t =   100.27s Added attachment named '8-opened-again'
+    t =   100.28s Find the WebView (First Match)
+    t =   100.44s Tear Down
+Test Case '-[MahjongThreeUITests.MahjongThreeUITests testAStageIsPlayedAndTheGameIsKept]' passed (101.046 seconds).
+Test Suite 'MahjongThreeUITests' passed at 2026-12-24 07:44:48.654.
+	 Executed 1 test, with 0 failures (0 unexpected) in 101.046 (101.049) seconds
+Test Suite 'MahjongThreeUITests.xctest' passed at 2026-12-24 07:44:48.655.
+	 Executed 1 test, with 0 failures (0 unexpected) in 101.046 (101.050) seconds
+Test Suite 'All tests' passed at 2026-12-24 07:44:48.655.
+	 Executed 1 test, with 0 failures (0 unexpected) in 101.046 (101.051) seconds
+2026-12-24 07:44:50.015 xcodebuild[16126:49935] [MT] IDETestOperationsObserverDebug: 120.923 elapsed -- Testing started completed.
+2026-12-24 07:44:50.015 xcodebuild[16126:49935] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 07:44:50.015 xcodebuild[16126:49935] [MT] IDETestOperationsObserverDebug: 120.923 sec, +120.923 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/mahjong-three-iphone/mahjong-three-iphone/build/play.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
