@@ -1,0 +1,61 @@
+/* The two pages beside the game, privacy.html and support.html (design-v2_14.md, section 8, "The pages"),
+   in the game's colours: each value below is the one of the same name in style.css, as test/pages.test.js
+   holds. No script runs on these pages, so they cannot know the player's switch Dark look: they follow the
+   phone's own setting. */
+
+:root {
+  --table: #E6ECF2;
+  --glow: rgba(255, 255, 255, 0.75);
+  --panel: #FFFFFF;
+  --ink: #1F2933;
+  --soft: #4A5767;
+  --icon: #23845A;
+  --edge: #2FA57C;
+  --drop: rgba(24, 44, 52, 0.34);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --table: #161E26;
+    --glow: rgba(120, 160, 190, 0.10);
+    --panel: #222B35;
+    --ink: #D8DEE5;
+    --soft: #939EAA;
+    --icon: #4EBD87;
+    --edge: #23896A;
+    --drop: rgba(0, 0, 0, 0.55);
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--table); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  max-width: 640px; min-height: 100vh; margin: 0 auto; padding: 28px 16px 36px;
+  color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px; line-height: 1.55; overflow-wrap: break-word;
+}
+
+/* the icon, the game's name, and what the page is */
+header { display: flex; align-items: center; gap: 16px; margin: 0 4px 22px; }
+header img { flex: none; width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 3px 8px var(--drop); }
+header p { margin: 0; color: var(--soft); font-size: 15px; font-weight: 700; line-height: 1.3; }
+h1 { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.2; }
+
+/* the text lies on a panel with a jade edge below it, like a tile */
+section { margin: 0 0 22px; padding: 20px; border-radius: 18px; background: var(--panel); box-shadow: 0 4px 0 var(--edge), 0 10px 18px var(--drop); }
+h2 { margin: 26px 0 4px; font-size: 18px; font-weight: 700; line-height: 1.35; }
+section h2:first-child { margin-top: 0; }
+section p { margin: 0 0 14px; }
+section p:last-child { margin-bottom: 0; }
+
+a { color: inherit; text-decoration-color: var(--icon); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:focus-visible { outline: 2px solid var(--icon); outline-offset: 3px; border-radius: 4px; }
+
+footer { margin: 0 4px; color: var(--soft); font-size: 15px; }
+footer p { margin: 0 0 6px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 24px; color: var(--ink); }
+footer nav a { padding: 11px 0; font-weight: 600; }

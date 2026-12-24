@@ -16,9 +16,11 @@
 // without internet. Since task 13e (design-v2_2.md, sections 6 and 8): a page
 // takes over what another page of the game has kept (takeOver), and a touch
 // that lands too soon on a screen that has just changed under the finger takes
-// no tile (heldBack, in core.js). Since task 28 (design-v2_13.md, sections 6
+// no tile (heldBack, in core.js). Since task 28 (design-v2_14.md, sections 6
 // and 8): the menu's Start over, which asks first and then deals stage 1 with
 // the stage reached kept, and the best in the header (bestLine, texts.js).
+// Since task 31 the menu's last row, Privacy, and the iPhone app known by its
+// address (iphoneAppAt, texts.js).
 //
 // Each tile is one <button>, made once per deal and kept by its id. It is
 // only ever moved with its transform: nothing is drawn again from scratch.
@@ -50,7 +52,7 @@ import {
 import { buzz, setSwitches, sfx, wake } from "./sound.js";
 import { stageFor } from "./stages.js";
 import { KEY, load, save } from "./store.js";
-import { bestLine, inAppAt, screenLines, texts } from "./texts.js";
+import { bestLine, inAppAt, iphoneAppAt, screenLines, texts } from "./texts.js";
 import { tiles } from "./tiles.js";
 
 // Sizes of section 6, in CSS pixels. The cell of the board is core.js's cellFor.
@@ -240,12 +242,12 @@ function inFrame() {
 }
 
 // Inside one of the apps (section 10): the Android app and the download files
-// for Windows and Linux, known by the page's own origin; the Windows app, an
-// installed app on a computer, neither an Android phone nor an iPhone or iPad
-// (inAppAt, texts.js).
+// for Windows and Linux, known by the page's own origin; the iPhone app, by its
+// protocol; the Windows app, an installed app on a computer, neither an Android
+// phone nor an iPhone or iPad (inAppAt, texts.js).
 function inApp() {
   const computer = !/Android/i.test(navigator.userAgent) && !onIphone();
-  return inAppAt({ origin: location.origin, computer, standalone: window.matchMedia("(display-mode: standalone)").matches });
+  return inAppAt({ origin: location.origin, protocol: location.protocol, computer, standalone: window.matchMedia("(display-mode: standalone)").matches });
 }
 
 // Puts every word into the page, once, with textContent.
@@ -273,6 +275,11 @@ function fillWords() {
     byId("mHome").hidden = true;
     byId("homeLines").hidden = true;
   }
+  // At the very start that brings an update, the page can still be the older
+  // version's: 0.5.0's has no row Privacy (section 8, "Playing without internet").
+  if (byId("privacyLines")) fillLines(byId("privacyLines"), texts.privacyLines);
+  // Inside the iPhone app the switch Vibration would do nothing: no row (section 8).
+  if (iphoneAppAt({ protocol: location.protocol })) switches.vibration.hidden = true;
   byId("version").textContent = `${word("name")} ${word("version")}`;
 }
 
@@ -312,6 +319,8 @@ function measure() {
 
   measured += 1;
   geom = {
+    width: board.width,
+    height: board.height,
     cell,
     face,
     lift,
@@ -1776,7 +1785,10 @@ menuBtn.addEventListener("click", () => {
   sfx("button");
   menuOpen = !menuOpen;
   drawOverlays();
-  if (menuOpen) grow(menuEl);
+  if (menuOpen) {
+    menuEl.scrollTop = 0; // from its first row, wherever it was left
+    grow(menuEl);
+  }
 });
 scrim.addEventListener("click", () => {
   if (openPanel() || !menuOpen) return;
@@ -1813,14 +1825,22 @@ byId("pStartOver").addEventListener("click", () => {
   start(1, false);
 });
 
-// "How to play" and "Add to home screen" open their lines below their row.
-[["mHowto", "howtoLines"], ["mHome", "homeLines"]].forEach(([rowId, listId]) => {
+// "How to play", "Add to home screen" and "Privacy" open their lines below
+// their row. Where the lines reach below the menu's foot, the menu scrolls until
+// they show, or until the row stands at its top: Privacy is the last row, so on
+// a phone nothing would seem to happen otherwise (section 8).
+[["mHowto", "howtoLines"], ["mHome", "homeLines"], ["mPrivacy", "privacyLines"]].forEach(([rowId, listId]) => {
   const row = byId(rowId);
   const list = byId(listId);
+  if (!row || !list) return; // an older version's page, as in fillWords
   row.addEventListener("click", () => {
     sfx("button");
     list.hidden = !list.hidden;
     row.setAttribute("aria-expanded", String(!list.hidden));
+    if (list.hidden) return;
+    const menu = menuEl.getBoundingClientRect();
+    const below = list.getBoundingClientRect().bottom - menu.bottom;
+    if (below > 0) menuEl.scrollTop += Math.min(below, row.getBoundingClientRect().top - menu.top);
   });
 });
 
@@ -1872,7 +1892,7 @@ switches.dark.addEventListener("click", () => {
 // its new place. Three the same whose last tile is still flying are placed
 // again too, at the places they hold, so they snap and burst in the new tray;
 // three that already snap or burst finish where they are.
-window.addEventListener("resize", () => {
+function measureAgain() {
   const notYet = groups.filter((group) => !group.bursting);
   settling.clear();
   [...els.values(), ...[].concat(...notYet.map((group) => group.els))].forEach((el) => {
@@ -1893,7 +1913,18 @@ window.addEventListener("resize", () => {
   els.forEach((el) => {
     if (!el.classList.contains("fly")) el.classList.add("move");
   });
-});
+}
+window.addEventListener("resize", measureAgain);
+// The board's room can change while the window keeps its size: an iPhone may
+// tell the page how much room the clock and the home bar take only after the
+// board was measured (section 6, "Board"). The watcher also speaks up once as
+// it starts, so a change before that is not missed either.
+if (window.ResizeObserver) {
+  new ResizeObserver(() => {
+    const board = boardEl.getBoundingClientRect();
+    if (geom && (board.width !== geom.width || board.height !== geom.height)) measureAgain();
+  }).observe(boardEl);
+}
 
 // Two pages of the game at once (section 8, "Saving"), such as the copy on the
 // home screen and a browser tab left open: when another page has kept

@@ -80,8 +80,9 @@ final class GameViewController: UIViewController, WKNavigationDelegate {
     }
   }
 
-  // The page opens once it is on the screen, when the room of the clock and the home bar is known: it measures
-  // its board as it opens.
+  // The page opens once it is on the screen. The room of the clock and the home bar can still reach it after it
+  // has measured its board, or change later (a call shown at the top of an older phone): the game measures again
+  // by itself then (design section 6, "Board"; from version 1.0.0 on).
   override func viewDidLayoutSubviews() {
     super.viewDidLayoutSubviews()
     if view.window != nil { open() }
@@ -96,17 +97,6 @@ final class GameViewController: UIViewController, WKNavigationDelegate {
     guard !opened else { return }
     opened = true
     web.load(URLRequest(url: Self.home))
-  }
-
-  // That room changed while the page was open (a call shown in the bar at the top of an older phone): the page
-  // measures its board anew, as when a window changes its size, once the new room has reached it.
-  override func viewSafeAreaInsetsDidChange() {
-    super.viewSafeAreaInsetsDidChange()
-    guard opened else { return }
-    Task { [weak self] in
-      try? await Task.sleep(nanoseconds: 200_000_000)
-      _ = try? await self?.web.evaluateJavaScript("window.dispatchEvent(new Event('resize')); true")
-    }
   }
 
   private func followLook() {

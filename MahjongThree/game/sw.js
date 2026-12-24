@@ -1,4 +1,4 @@
-// Playing without internet (design-v1_9.md, section 8): this worker keeps
+// Playing without internet (design-v2_14.md, section 8): this worker keeps
 // every file of the game in one cache and answers from it first.
 //
 // The cache is named "mahjong-three-" followed by the version of texts.js,
@@ -20,12 +20,13 @@
 // and the browser keeps one set of caches for both. So this worker makes,
 // reads and deletes only caches whose names begin with "mahjong-three-": a
 // cache named otherwise is never touched.
-const VERSION = "0.5.0";
+const VERSION = "1.0.0";
 const PREFIX = "mahjong-three-";
 const CACHE = PREFIX + VERSION;
 
-// Every file of the game (design section 2), and "./", the address the game
-// opens at. A file left out here stops the game when it is offline.
+// Every file of the game (design section 2), the two pages the stores link to
+// among them, and "./", the address the game opens at. A file left out here
+// stops the game when it is offline.
 const FILES = [
   "./",
   "index.html",
@@ -38,6 +39,9 @@ const FILES = [
   "texts.js",
   "store.js",
   "sound.js",
+  "privacy.html",
+  "support.html",
+  "pages.css",
   "manifest.webmanifest",
   "icons/icon-180.png",
   "icons/icon-192.png",
@@ -49,21 +53,24 @@ const FILES = [
 // lower-case hex characters. "./" is the page index.html, so it is checked
 // against the digest of index.html.
 const DIGESTS = {
-  "index.html": "db38fb50f85145281e7cabe608272ab56db60f88f44a46362eccf5843c9fa3a1",
+  "index.html": "716fdbf102b1707b6e338d3a34eb2b2a34e45048ef7e6d278bfb2b973aee6e66",
   "style.css": "9e1974aed52e891acdb9f25ec80faf230dacc95a76ff12fc9c88bb964437cd43",
-  "app.js": "2ff7a62a07890e37c2f9a43c3450aa3b594f2cde92651f98b1411435ae0cfb3b",
+  "app.js": "bc693666b3d36102aafeb700fbabbea423da594aee65920e769bee2e3ba3551c",
   "core.js": "33f67c45a24039ba4d363dd4d5e550eb7464aeceadbcd8d9a64019c20e206bdf",
   "stages.js": "86407c6719bfd76b8fb27c49ac3376bd21493ca7c1ae4c1f462ebf459d720426",
   "tiles.js": "d6c10bc14f3c733cc9c27bdf2028379183c9e6b5579fcce095ab2f20d44508fe",
   "bitmaps.js": "4d7c5f52b66daab5fc9eb9e1fa3f3bf9546b3db13db7cda46d45c4ab7758d057",
-  "texts.js": "3301a2ce5bb22ed2c7d32d83529b3d469ac27cadabc79df5a837f86624801f2c",
+  "texts.js": "43656c89b16c16e8462365f41d749629f19444e23e29e40ac4f5dc41279c4f78",
   "store.js": "2d8bcb1666e02baa6c4eace7d9f7a56621dfa3498433be7f6071e67a13f59a83",
   "sound.js": "ddeaea372714d64d0474f144d8d2c66b4b94233e10f2333ca879513935110bf8",
+  "privacy.html": "b772821e742f33ec9ca112471fe1f85a4e7f5d2046f423fe9a3ae436af8e80fe",
+  "support.html": "53c8f193c17f691e7ae6b95e40d9fac4939395ceea53f4a08123492bbcd6dc41",
+  "pages.css": "19a9237b28b1066a5a28eb90e88e2dc20ea91d83d7c67ed20fd915f68ef43d81",
   "manifest.webmanifest": "5ca737f17904e7a6a414cea66f00eb97a51213dfd82931417fe7202d281d7a72",
-  "icons/icon-180.png": "3ce224d2f8574b0019ef3a6b8aad9826d73b3870cd8e0634d206362b4026c742",
-  "icons/icon-192.png": "fe98afacae667069adca3438e208b6a4ab89c8242886844714fd74766e0c7a3d",
-  "icons/icon-512.png": "44d6a2356a79eb33519a40fe8a1d467f55b43db820ffd410f7e14948cda9f6e8",
-  "icons/icon-maskable-512.png": "d2c1445ae7b1739111984c9148e1c73d9e3bcc8e38c7a7a631c770af996176d3",
+  "icons/icon-180.png": "6c916bcdb3b9cc10828ebf887b08271e63c92621353e4e8d193caf1203174236",
+  "icons/icon-192.png": "bdd242133c43125a5d399f1402a393963a4b5b4eaa5472fe933e295f9602b46b",
+  "icons/icon-512.png": "b1ef922ed46c78e0aa7426a460aa009ed5e728744bc48a6d737dbd6be8b95f98",
+  "icons/icon-maskable-512.png": "7e5f327ac606c1ddfa8d9ff9d2e27e74dd02559377e1ff252b9b3e6116fd33f3",
 };
 
 // On install: fetch every file afresh, past the browser's own cache, and check

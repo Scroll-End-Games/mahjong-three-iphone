@@ -3,7 +3,7 @@
 <html lang="en" class="boot">
 <head>
   <meta charset="utf-8">
-  <!-- The lock (design-v2_13.md, section 2): only the game's own files may run, style or load here,
+  <!-- The lock (design-v2_14.md, section 2): only the game's own files may run, style or load here,
        with the one inline script below named by its hash and the pictures the game draws itself
        (blob:); no plugin, no other base address, and no other site. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bKVr39rwEN1+UUg6JgtmGwQmn+LVRbq9OHE7AuJeDFg='; img-src 'self' blob:; object-src 'none'; base-uri 'none'">
@@ -59,6 +59,8 @@
         <button class="mrow" id="swSound" type="button" role="switch" aria-checked="true"><span data-text="sound"></span><span class="sw" aria-hidden="true"></span></button>
         <button class="mrow" id="swVibration" type="button" role="switch" aria-checked="true"><span><span data-text="vibration"></span> <small data-text="vibrationNote"></small></span><span class="sw" aria-hidden="true"></span></button>
         <button class="mrow" id="swDark" type="button" role="switch" aria-checked="false"><span data-text="darkLook"></span><span class="sw" aria-hidden="true"></span></button>
+        <button class="mrow" id="mPrivacy" type="button" aria-expanded="false" aria-controls="privacyLines" data-text="privacy"></button>
+        <ul class="lines" id="privacyLines" hidden></ul>
         <p class="ver" id="version"></p>
       </div>
     </header>

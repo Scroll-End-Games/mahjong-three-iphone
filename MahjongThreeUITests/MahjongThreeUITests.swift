@@ -82,6 +82,11 @@ final class MahjongThreeUITests: XCTestCase {
     XCTAssertEqual(after.board.map(\.name).sorted(), before.board.map(\.name).sorted(), "the board is not the one that was left")
     XCTAssertEqual(after.tray.map(\.name).sorted(), before.tray.map(\.name).sorted(), "the tray is not the one that was left")
     XCTAssertEqual(before.tray.count, 2, "two tiles were taken in stage 2")
+    // And each at its place: a page that measured its board before it knew the room of the clock and the home bar
+    // showed the right tiles beside their places (seen in run 3, 24 December 2026).
+    for tile in before.board + before.tray {
+      XCTAssertTrue((after.board + after.tray).contains { $0.lies(at: tile) }, "\(tile.name) does not lie where it lay, at \(tile.frame)")
+    }
   }
 
   // Takes one free tile after the other until the stage is cleared. A full tray is tried again, as a player would.
